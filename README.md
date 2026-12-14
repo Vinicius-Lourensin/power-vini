@@ -4,9 +4,18 @@ Página de vendas estática do info produto MVP de powerlifting.
 No ar em **https://power.vini.solutions** (Cloudflare Pages, projeto `power-vini`).
 
 ## Deploy
-Site estático puro (`index.html` + `styles.css` + `script.js`). Conectado ao Cloudflare
-Pages via GitHub. Para publicar mudanças: edite, faça `git commit` e `git push` na branch
-`main` — o Pages rebuilda sozinho em ~1 min.
+Site estático puro (`index.html` + `styles.css` + `script.js`).
+No Cloudflare Pages como projeto **`powervini`** (`powervini.pages.dev`), modo **Direct
+Upload** (não é git-connected). O domínio `power.vini.solutions` é custom domain desse projeto.
+
+Para publicar mudanças (de dentro desta pasta):
+```bash
+git add -A && git commit -m "..." && git push      # histórico no GitHub
+rm -rf dist && mkdir dist && cp index.html styles.css script.js dist/
+npx wrangler@3 pages deploy dist --project-name=powervini --branch=main --commit-dirty=true
+```
+> O wrangler usa o login OAuth em cache (`~/.wrangler/config/default.toml`, escopo
+> `pages:write`). O token de API escopado do cofre NÃO tem permissão de Pages.
 
 ## O que você precisa editar (3 coisas)
 1. **Link do checkout** — em `script.js`, linha `const CHECKOUT_URL = ...`.
